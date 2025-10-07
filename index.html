@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador Regresivo - Nuestra Boda</title>
+
+  <!-- 🩵 Fuente romántica desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-fondo: #fffafc;
+      --color-texto: #4a3b47;
+      --color-acento: #e08dac;
+      --fuente-titulos: 'Playfair Display', serif;
+      --fuente-texto: 'Poppins', sans-serif;
+      --tamano-numero: 3.5rem;
+      --tamano-etiqueta: 1rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-fondo);
+      font-family: var(--fuente-texto);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--fuente-titulos);
+      color: var(--color-texto);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .contador {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .unidad {
+      background: #ffffffd9;
+      padding: 1.5rem 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      min-width: 100px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    .unidad:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .numero {
+      font-size: var(--tamano-numero);
+      font-weight: 700;
+      color: var(--color-acento);
+      font-family: var(--fuente-titulos);
+      animation: pulse 1.5s infinite;
+    }
+
+    .etiqueta {
+      font-size: var(--tamano-etiqueta);
+      color: var(--color-texto);
+      opacity: 0.8;
+      margin-top: 0.3rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @media (max-width: 600px) {
+      .numero { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Faltan para Nuestra Boda 💍</h1>
+
+  <div class="contador" id="contador">
+    <div class="unidad"><span class="numero" id="meses">0</span><span class="etiqueta">Meses</span></div>
+    <div class="unidad"><span class="numero" id="semanas">0</span><span class="etiqueta">Semanas</span></div>
+    <div class="unidad"><span class="numero" id="dias">0</span><span class="etiqueta">Días</span></div>
+    <div class="unidad"><span class="numero" id="horas">0</span><span class="etiqueta">Horas</span></div>
+    <div class="unidad"><span class="numero" id="minutos">0</span><span class="etiqueta">Minutos</span></div>
+    <div class="unidad"><span class="numero" id="segundos">0</span><span class="etiqueta">Segundos</span></div>
+  </div>
+
+  <script>
+    /* 💕 CONFIGURA TU FECHA AQUÍ */
+    const fechaObjetivo = new Date("2026-02-14T17:00:00"); // Ejemplo: 14 feb 2026 a las 5:00 pm
+
+    function actualizarContador() {
+      const ahora = new Date();
+      const diferencia = fechaObjetivo - ahora;
+
+      if (diferencia <= 0) {
+        document.getElementById("contador").innerHTML = "<h2>¡Hoy celebramos nuestro amor! 💖</h2>";
+        return;
+      }
+
+      const segundosTotales = Math.floor(diferencia / 1000);
+      const minutosTotales = Math.floor(segundosTotales / 60);
+      const horasTotales = Math.floor(minutosTotales / 60);
+      const diasTotales = Math.floor(horasTotales / 24);
+
+      const meses = Math.floor(diasTotales / 30);
+      const semanas = Math.floor((diasTotales % 30) / 7);
+      const dias = diasTotales % 7;
+      const horas = horasTotales % 24;
+      const minutos = minutosTotales % 60;
+      const segundos = segundosTotales % 60;
+
+      document.getElementById("meses").textContent = meses;
+      document.getElementById("semanas").textContent = semanas;
+      document.getElementById("dias").textContent = dias;
+      document.getElementById("horas").textContent = horas.toString().padStart(2, '0');
+      document.getElementById("minutos").textContent = minutos.toString().padStart(2, '0');
+      document.getElementById("segundos").textContent = segundos.toString().padStart(2, '0');
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+  </script>
+
+</body>
+</html>
